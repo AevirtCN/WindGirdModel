@@ -1,0 +1,23 @@
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# 大文件，绝对不入库 (你的要求)
+*.pkl
+*.zip
+malware_samples/
+dataset_*.csv
+
+# 系统垃圾
+.DS_Store
+Thumbs.db
+
+# 旧版 V3 忽略规则（合并自历史提交）
+__pycache__/
+*.py[cod]
+*.pkl
+*.zip
+malware_samples/
+dataset_*.csv
+.DS_Store
+Thumbs.db
