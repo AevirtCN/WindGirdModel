@@ -1,0 +1,284 @@
+{
+  "repo": "https://gitee.com/aevirtcn/windgird-model",
+  "generated_at": "2026-12-18 20:31:27",
+  "feature_dims": {
+    "v3": 1220,
+    "v3.1": 1537
+  },
+  "onnx_io": {
+    "input": "features float32[batch, dim]",
+    "output": "score float32[batch,1] (sigmoid)"
+  },
+  "files": [
+    {
+      "path": "models/v3/availtr_v3.onnx",
+      "bytes": 3036735,
+      "sha256": "2aeeea8bc6e286495e8510d7af3ba03bfd2267dde24b79a74830fbd33a068f13",
+      "kind": "onnx",
+      "dim": 1220,
+      "auc": 0.99556,
+      "note": "ONNX 校验（1.5 万验证样本），与 torch 最大差 1.37e-06"
+    },
+    {
+      "path": "models/v3/availtr_v3_best.pt",
+      "bytes": 9111595,
+      "sha256": "8f8742c2a0cbe8f6c49e1eaf7cd3cbb16255f43f7529022ee13029c104b45c23",
+      "kind": "torch",
+      "dim": 1220,
+      "auc": 0.99583,
+      "tpr@1e-3": 0.7195,
+      "note": "V3 base / 1220 维 log1p 特征 / 8 epoch"
+    },
+    {
+      "path": "models/v3/availtr_v3_int8.pt",
+      "bytes": 771635,
+      "sha256": "aa58baf48f93adfb0c9b6da511319d06efff4dba99b5ec052a1837ddb39e2d4c",
+      "kind": "torch",
+      "dim": 1220,
+      "auc": 0.99536,
+      "tpr@1e-3": 0.7312,
+      "note": "V3 动态 int8"
+    },
+    {
+      "path": "models/v3/availtr_v3_last.pt",
+      "bytes": 9111595,
+      "sha256": "fd89bb957d5b11e77f72c86fb14eb0e3c9dad0ed675ffd745b67fbbb4a83fb73",
+      "kind": "torch"
+    },
+    {
+      "path": "models/v3/availtr_v3_mini.onnx",
+      "bytes": 1018167,
+      "sha256": "1d0282b690e53af132d6773422b35b4258a82c7b437b0d8086f0b91e5ced1b40",
+      "kind": "onnx",
+      "dim": 1220,
+      "auc": 0.9948,
+      "note": "ONNX 校验，与 torch 最大差 1.79e-06"
+    },
+    {
+      "path": "models/v3/availtr_v3_mini_best.pt",
+      "bytes": 3056721,
+      "sha256": "7351f9a4d298cedb581c514f7f3faca0e9b74d11d8a85bcc28707b78d80e2765",
+      "kind": "torch",
+      "dim": 1220,
+      "auc": 0.99506,
+      "tpr@1e-3": 0.6935,
+      "note": "V3 mini（V3 蒸馏学生，253,633 参数）"
+    },
+    {
+      "path": "models/v3/availtr_v3_mini_int8.pt",
+      "bytes": 263073,
+      "sha256": "c4e96748698be82c7bd64bda148e040a862f88b25467efcb92fd4556aec43bf0",
+      "kind": "torch",
+      "dim": 1220,
+      "auc": 0.9947,
+      "tpr@1e-3": 0.6832,
+      "note": "V3 mini 动态 int8"
+    },
+    {
+      "path": "models/v3/availtr_v3_mini_last.pt",
+      "bytes": 3056721,
+      "sha256": "61113f04f53f61bf0c02d92102353cebf13dd8ce5c7ed7e89079958c29af2628",
+      "kind": "torch"
+    },
+    {
+      "path": "models/v3/backups/v3_ep005_auc_0.99480.pt",
+      "bytes": 9112769,
+      "sha256": "cdaf92d9745d16909642c248a5300fb182ac2a16ec37a56e899b72dcc7d99ab0",
+      "kind": "torch"
+    },
+    {
+      "path": "models/v3/backups/v3_mini_ep005_auc_0.99408.pt",
+      "bytes": 3057383,
+      "sha256": "1674e7884990dc8694a0856b3d98935308eaa8bd803320dcf6d9624f9b5db3dc",
+      "kind": "torch"
+    },
+    {
+      "path": "models/v3/logs/metrics_v3.jsonl",
+      "bytes": 2043,
+      "sha256": "54b2a1713179576070b340bce2569b5b9da48c005b5f62d507acdaf660d286f5",
+      "kind": "torch"
+    },
+    {
+      "path": "models/v3/logs/metrics_v3_mini.jsonl",
+      "bytes": 2081,
+      "sha256": "7d3df260ea8142cb0ebddf02d710a45a1de7bfba7d83b0997e3a38f6c3112ecc",
+      "kind": "torch"
+    },
+    {
+      "path": "models/v3.1-ember2024/availtr_v3.1.onnx",
+      "bytes": 7911733,
+      "sha256": "df92fd2034dea5a0e5e9836e8e0405a69a828b09d4263b1402bd35cd44160f32",
+      "kind": "onnx",
+      "dim": 1537,
+      "auc": 0.99779,
+      "note": "ONNX 校验，与 torch 最大差 7.15e-07"
+    },
+    {
+      "path": "models/v3.1-ember2024/availtr_v3.1_best.pt",
+      "bytes": 23726091,
+      "sha256": "9ac7c2493944f8a89e370bd613a3299f279487e932034a4694fe50ee8f07b24f",
+      "kind": "torch",
+      "dim": 1537,
+      "auc": 0.99782,
+      "tpr@1e-3": 0.8697,
+      "note": "V3.1 / 60% 分层抽样"
+    },
+    {
+      "path": "models/v3.1-ember2024/availtr_v3.1_last.pt",
+      "bytes": 23726091,
+      "sha256": "4e6ce1bc7240ff441c0393ea619ad2bd7905decbcf0c4a17137832a41761dc9a",
+      "kind": "torch"
+    },
+    {
+      "path": "models/v3.1-ember2024/availtr_v3.1_lite.onnx",
+      "bytes": 7911733,
+      "sha256": "c28f73a6cb31182e122a13cad86cc7c427dcf8eb271971c7a385cced7d0aec92",
+      "kind": "onnx",
+      "dim": 1537,
+      "auc": 0.99827,
+      "note": "ONNX 校验，与 torch 最大差 1.13e-06"
+    },
+    {
+      "path": "models/v3.1-ember2024/availtr_v3.1_lite_best.pt",
+      "bytes": 23726705,
+      "sha256": "95ad1ed961756fcbd1ac34caf1d191f470804265278d0e8c7dba86b4a4d48e93",
+      "kind": "torch",
+      "dim": 1537,
+      "auc": 0.99827,
+      "tpr@1e-3": 0.8782,
+      "note": "V3.1 Lite / Ultra→Lite 蒸馏（Max 初始化），蒸馏后反超教师"
+    },
+    {
+      "path": "models/v3.1-ember2024/availtr_v3.1_lite_int8.pt",
+      "bytes": 2013293,
+      "sha256": "8618b9e9c5a5a5d863e70988db32083c14bd56782c50c18c026cedd1bb60d893",
+      "kind": "torch",
+      "dim": 1537,
+      "auc": 0.99822,
+      "tpr@1e-3": 0.8778,
+      "note": "V3.1 Lite 动态 int8，掉点 0.00005，提速 1.26x"
+    },
+    {
+      "path": "models/v3.1-ember2024/availtr_v3.1_lite_last.pt",
+      "bytes": 23726705,
+      "sha256": "594b79774c7f7fda19e1f4ca605465b5aea339326d3f3c0b1d0d90e01972d03b",
+      "kind": "torch"
+    },
+    {
+      "path": "models/v3.1-ember2024/availtr_v3.1_max.onnx",
+      "bytes": 7911733,
+      "sha256": "42ed9a6a4b1662bea691de0cc0427b929f58b868d4c6331dff40c3c8d31f1614",
+      "kind": "onnx",
+      "dim": 1537,
+      "auc": 0.99793,
+      "note": "ONNX 校验，与 torch 最大差 7.75e-07"
+    },
+    {
+      "path": "models/v3.1-ember2024/availtr_v3.1_max_best.pt",
+      "bytes": 23726531,
+      "sha256": "805144c5d9cbe7ef17d3399c6888729112b7a66e62e98f65ff8edfcb7bcf4ee2",
+      "kind": "torch",
+      "dim": 1537,
+      "auc": 0.99788,
+      "tpr@1e-3": 0.8748,
+      "note": "V3.1 Max / 80% 分层抽样"
+    },
+    {
+      "path": "models/v3.1-ember2024/availtr_v3.1_max_last.pt",
+      "bytes": 23726531,
+      "sha256": "9c627931b4bc7a731367fdacec5b995c5847eaf5c36775d9c682f41764984c27",
+      "kind": "torch"
+    },
+    {
+      "path": "models/v3.1-ember2024/availtr_v3.1_ultra.onnx",
+      "bytes": 7911733,
+      "sha256": "47a34f3d9cebfb9c0d8b5906cf91cc550dc05499c9484b68f50a974b6d201e94",
+      "kind": "onnx",
+      "dim": 1537,
+      "auc": 0.99799,
+      "note": "ONNX 校验，与 torch 最大差 1.31e-06"
+    },
+    {
+      "path": "models/v3.1-ember2024/availtr_v3.1_ultra_best.pt",
+      "bytes": 23726751,
+      "sha256": "f112530dcab50dddad5b27b00286d991a0b15c379f2c1a6f1c3e005733bd3350",
+      "kind": "torch",
+      "dim": 1537,
+      "auc": 0.998,
+      "tpr@1e-3": 0.8827,
+      "note": "V3.1 Ultra / EMBER2024 Win64 全量 104 万条 / 6 epoch 早停"
+    },
+    {
+      "path": "models/v3.1-ember2024/availtr_v3.1_ultra_last.pt",
+      "bytes": 23726751,
+      "sha256": "7b3bce549e62fe5c5322ddb685648447ee469039c112041ce4d10be858f44a92",
+      "kind": "torch"
+    },
+    {
+      "path": "models/v3.1-ember2024/backups/v3.1_ep005_auc_0.99761.pt",
+      "bytes": 23727585,
+      "sha256": "f8a27d040eaac5e8eaf64d0ef9be20fa74f5bb317fad820ac4467da825174738",
+      "kind": "torch"
+    },
+    {
+      "path": "models/v3.1-ember2024/backups/v3.1_max_ep005_auc_0.99781.pt",
+      "bytes": 23728025,
+      "sha256": "98e2448f88c60f0da036be8cfc6056b04272d1098da441c79e4da6290ca9e399",
+      "kind": "torch"
+    },
+    {
+      "path": "models/v3.1-ember2024/backups/v3.1_ultra_ep005_auc_0.99774.pt",
+      "bytes": 23728245,
+      "sha256": "d3c5c89cb1430c23932425503df0b15db9ccdddbdc0defba518f572dd4cfa810",
+      "kind": "torch"
+    },
+    {
+      "path": "models/v3.1-ember2024/logs/metrics_v3.1.jsonl",
+      "bytes": 1319,
+      "sha256": "04f0b31ed147a2475b6f20742f2de9ce8adbe33964213af7e758080f6506470e",
+      "kind": "torch"
+    },
+    {
+      "path": "models/v3.1-ember2024/logs/metrics_v3.1_lite.jsonl",
+      "bytes": 676,
+      "sha256": "dbbd8a2a7779771e08f4ec5f55d329df9fe2ec74b2bf890573e48dd32e1b5b4c",
+      "kind": "torch"
+    },
+    {
+      "path": "models/v3.1-ember2024/logs/metrics_v3.1_max.jsonl",
+      "bytes": 1337,
+      "sha256": "0da168ddcfcab8d7316b671b5f22ac68a38a3b0cd5263ae97fed4d60fc87a9bc",
+      "kind": "torch"
+    },
+    {
+      "path": "models/v3.1-ember2024/logs/metrics_v3.1_ultra.jsonl",
+      "bytes": 1353,
+      "sha256": "ad08554eddd89b8dd9abe6d7ef66d35b6db9e00e65881edd4911458f1e554bd3",
+      "kind": "torch"
+    },
+    {
+      "path": "models/v3.1-ember2024/logs/train_v3.1.csv",
+      "bytes": 2138,
+      "sha256": "87235398c981f141cbcc8abc5b8e2e64045a0e01364bb1e1f0f13957cb20c9d7",
+      "kind": "torch"
+    },
+    {
+      "path": "models/v3.1-ember2024/logs/train_v3.1_max.csv",
+      "bytes": 2935,
+      "sha256": "9a6811e7510055b3946eefb50eeb1dc2aa2746deb0026325b7b13e1758188210",
+      "kind": "torch"
+    },
+    {
+      "path": "models/v3.1-ember2024/logs/train_v3.1_ultra.csv",
+      "bytes": 3521,
+      "sha256": "c8a426ad4484348b9a9b7c2799482c02f5140839119b8338dc286d8e5f3ce5e9",
+      "kind": "torch"
+    },
+    {
+      "path": "models/v3.1-ember2024/logs/train_v3.2_ultra.csv",
+      "bytes": 219,
+      "sha256": "c6050d0f1a4f8249e6b896444d5089a1cba518a5de0008ceb6ae67c09b51bf36",
+      "kind": "torch"
+    }
+  ]
+}
