@@ -28,6 +28,23 @@ METRICS = {
     "models/v3.1-ember2024/availtr_v3.1_max.onnx": {"dim": 1537, "auc": 0.99793, "note": "ONNX 校验，与 torch 最大差 7.75e-07"},
     "models/v3.1-ember2024/availtr_v3.1.onnx": {"dim": 1537, "auc": 0.99779, "note": "ONNX 校验，与 torch 最大差 7.15e-07"},
     "models/v3.1-ember2024/availtr_v3.1_lite.onnx": {"dim": 1537, "auc": 0.99827, "note": "ONNX 校验，与 torch 最大差 1.13e-06"},
+    # ---- V3.2 线（EMBER2024 Win64+Win32，392 万条训练 / 24 万条验证）----
+    "models/v3.2-ember2024/availtr_v3.2_ultra_best.pt": {"dim": 1537, "auc": 0.99662, "tpr@1e-3": 0.7906, "note": "V3.2 Ultra / Win64+Win32 全量 / 4 epoch 早停"},
+    "models/v3.2-ember2024/availtr_v3.2_turbo_best.pt": {"dim": 1537, "auc": 0.99500, "tpr@1e-3": 0.8980, "note": "V3.2 Turbo / 全模态混合集 v32_all（Win64+Win32+PDF+theZoo）/ 注意训练集含 Win64/Win32 验证周，指标偏乐观"},
+    "models/v3.2-ember2024/availtr_v3.2_max_best.pt": {"dim": 1537, "auc": 0.99720, "tpr@1e-3": 0.8255, "note": "V3.2 Max / Ultra→Max 知识蒸馏（Max_init 初始化）"},
+    "models/v3.2-ember2024/availtr_v3.2_max_init_best.pt": {"dim": 1537, "auc": 0.99638, "tpr@1e-3": 0.7998, "note": "V3.2 Max 蒸馏初始化中间产物（80% 分层抽样），不单独使用"},
+    "models/v3.2-ember2024/availtr_v3.2_best.pt": {"dim": 1537, "auc": 0.99593, "tpr@1e-3": 0.7815, "note": "V3.2 / 60% 分层抽样"},
+    "models/v3.2-ember2024/availtr_v3.2_speedy_best.pt": {"dim": 1537, "auc": 0.99937, "tpr@1e-3": 0.9421, "note": "V3.2 Speedy / Turbo→Speedy 蒸馏；验证指标偏乐观（教师见过验证集），以误报审计为准"},
+    "models/v3.2-ember2024/availtr_v3.2_speedy_int8.pt": {"dim": 1537, "auc": 0.99927, "tpr@1e-3": 0.9357, "note": "V3.2 Speedy 动态 int8，掉点 0.00010，提速 1.61x，2.0 MB"},
+    "models/v3.2-ember2024/availtr_v3.2_ultra.onnx": {"dim": 1537, "auc": 0.99669, "note": "ONNX 校验（8000 样本），与 torch 最大差 1.85e-06"},
+    "models/v3.2-ember2024/availtr_v3.2_turbo.onnx": {"dim": 1537, "auc": 0.99500, "note": "ONNX 校验（v32_all，8000 样本），与 torch 最大差 6.56e-07"},
+    "models/v3.2-ember2024/availtr_v3.2_max.onnx": {"dim": 1537, "auc": 0.99703, "note": "ONNX 校验（8000 样本），与 torch 最大差 1.52e-06"},
+    "models/v3.2-ember2024/availtr_v3.2.onnx": {"dim": 1537, "auc": 0.99589, "note": "ONNX 校验（8000 样本），与 torch 最大差 1.37e-06"},
+    "models/v3.2-ember2024/availtr_v3.2_speedy.onnx": {"dim": 1537, "auc": 0.99941, "note": "ONNX 校验（8000 样本），与 torch 最大差 1.55e-06"},
+    # ---- M1 混合蒸馏 ----
+    "models/m1/availtr_m1_best.pt": {"dim": 1537, "auc": 0.98271, "tpr@1e-3": 0.8205, "note": "M1 / 9 教师混合蒸馏（Max_init 初始化）/ 训练集含 Win64/Win32 验证周，指标偏乐观；误报审计显示真实 PE 0 误报"},
+    "models/m1/availtr_m1_int8.pt": {"dim": 1537, "auc": 0.98288, "tpr@1e-3": 0.7955, "note": "M1 动态 int8，2.0 MB"},
+    "models/m1/availtr_m1.onnx": {"dim": 1537, "auc": 0.98271, "note": "ONNX 校验（v32_all，8000 样本），与 torch 最大差 2.98e-07"},
 }
 
 
@@ -58,7 +75,7 @@ def main() -> None:
     manifest = {
         "repo": "https://gitee.com/aevirtcn/windgird-model",
         "generated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
-        "feature_dims": {"v3": 1220, "v3.1": 1537},
+        "feature_dims": {"v3": 1220, "v3.1": 1537, "v3.2": 1537, "m1": 1537},
         "onnx_io": {"input": "features float32[batch, dim]", "output": "score float32[batch,1] (sigmoid)"},
         "files": entries,
     }

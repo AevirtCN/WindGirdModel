@@ -1,0 +1,6 @@
+availtr_v3.2_ultra.onnx: n=8000 auc_torch=0.99669 auc_onnx=0.99669 max|diff|=1.85e-06
+availtr_v3.2_turbo.onnx: n=8000 auc_torch=0.99500 auc_onnx=0.99500 max|diff|=6.56e-07
+availtr_v3.2_max.onnx: n=8000 auc_torch=0.99703 auc_onnx=0.99703 max|diff|=1.52e-06
+availtr_v3.2.onnx: n=8000 auc_torch=0.99589 auc_onnx=0.99589 max|diff|=1.37e-06
+availtr_v3.2_speedy.onnx: n=8000 auc_torch=0.99941 auc_onnx=0.99941 max|diff|=1.55e-06
+availtr_m1.onnx: n=8000 auc_torch=0.98271 auc_onnx=0.98271 max|diff|=2.98e-07
