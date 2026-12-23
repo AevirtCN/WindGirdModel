@@ -17,10 +17,12 @@ from features import featurize, FEATURE_DIM  # 工程原版，保证向量口径
 
 MAX_BYTES = 32 * 1024 * 1024
 
-CHAR_COFF = ["RELOCS_STRIPPED", "EXECUTABLE_IMAGE", "LINE_NUMS_STRIPPED", "LOCAL_SYMS_STRIPPED",
-             "AGGRESSIVE_WS_TRIM", "LARGE_ADDRESS_AWARE", "BYTES_REVERSED_LO", "32BIT_MACHINE",
-             "DEBUG_STRIPPED", "REMOVABLE_RUN_FROM_SWAP", "NET_RUN_FROM_SWAP", "SYSTEM",
-             "DLL", "UP_SYSTEM_ONLY", "BYTES_REVERSED_HI"]
+# COFF characteristics 按真实位掩码映射（0x0040 为保留位），与 EMBER2024 官方记录一致
+CHAR_COFF = [(0x0001, "RELOCS_STRIPPED"), (0x0002, "EXECUTABLE_IMAGE"), (0x0004, "LINE_NUMS_STRIPPED"),
+             (0x0008, "LOCAL_SYMS_STRIPPED"), (0x0010, "AGGRESSIVE_WS_TRIM"), (0x0020, "LARGE_ADDRESS_AWARE"),
+             (0x0080, "BYTES_REVERSED_LO"), (0x0100, "32BIT_MACHINE"), (0x0200, "DEBUG_STRIPPED"),
+             (0x0400, "REMOVABLE_RUN_FROM_SWAP"), (0x0800, "NET_RUN_FROM_SWAP"), (0x1000, "SYSTEM"),
+             (0x2000, "DLL"), (0x4000, "UP_SYSTEM_ONLY"), (0x8000, "BYTES_REVERSED_HI")]
 
 # DllCharacteristics 的位偏移是 0x0020 起（不是 1<<0），必须用真实位掩码
 DLL_CHAR = [(0x0020, "HIGH_ENTROPY_VA"), (0x0040, "DYNAMIC_BASE"), (0x0080, "FORCE_INTEGRITY"),
@@ -198,7 +200,7 @@ def build_record(path):
                 "number_of_symbols": int(fh.NumberOfSymbols),
                 "sizeof_optional_header": int(fh.SizeOfOptionalHeader),
                 "pointer_to_symbol_table": int(fh.PointerToSymbolTable),
-                "characteristics": [name for i, name in enumerate(CHAR_COFF) if fh.Characteristics & (1 << i)],
+                "characteristics": [n for bit, n in CHAR_COFF if fh.Characteristics & bit],
             })
             magic = int(oh.Magic)  # 官方为整数：0x20B=523(PE32+) / 0x10B=267(PE32)
             hdr["optional"].update({
@@ -232,7 +234,7 @@ def build_record(path):
             ep = int(oh.AddressOfEntryPoint)
             max_end = 0
             for s in pe.sections:
-                name = s.Name.rstrip(b"\x00").decode("latin-1", "ignore")
+                name = s.Name.rstrip(b"\x00").decode("latin-1", "ignore").lower()
                 props = [n for bit, n in SEC_CHAR if s.Characteristics & bit]
                 al = s.Characteristics & 0x00F00000
                 if al:
